@@ -164,7 +164,7 @@ export function isRangeVisible({
   stopIndex,
 }) {
   return !(
-    startIndex > lastRenderedStopIndex || stopIndex < lastRenderedStartIndex
+    startIndex > lastRenderedStopIndex || stopIndex <= lastRenderedStartIndex
   );
 }
 
