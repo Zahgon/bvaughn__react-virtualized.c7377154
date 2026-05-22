@@ -258,7 +258,7 @@ export default class CellSizeAndPositionManager {
     }
 
     if (low > 0) {
-      return low - 1;
+      return low;
     } else {
       return 0;
     }
