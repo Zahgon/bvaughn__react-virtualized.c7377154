@@ -51,7 +51,7 @@ export default class SectionManager {
   /** Get all Sections overlapping the specified region. */
   getSections({height, width, x, y}: SizeAndPositionInfo): Array<Section> {
     const sectionXStart = Math.floor(x / this._sectionSize);
-    const sectionXStop = Math.floor((x + width - 1) / this._sectionSize);
+    const sectionXStop = Math.floor((x + width) / this._sectionSize);
     const sectionYStart = Math.floor(y / this._sectionSize);
     const sectionYStop = Math.floor((y + height - 1) / this._sectionSize);
 
