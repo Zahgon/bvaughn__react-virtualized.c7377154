@@ -40,7 +40,7 @@ function dispatchBsearchGE(a, y, c, l, h) {
     return _GEP(
       a,
       l === void 0 ? 0 : l | 0,
-      h === void 0 ? a.length - 1 : h | 0,
+      h === void 0 ? a.length : h | 0,
       y,
       c,
     );
