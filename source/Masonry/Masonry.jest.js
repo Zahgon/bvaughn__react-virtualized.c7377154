@@ -88,7 +88,7 @@ function getMarkup(props = {}) {
       columnCount={COLUMN_COUNT}
       height={CELL_SIZE_MULTIPLIER * 2}
       overscanByPixels={CELL_SIZE_MULTIPLIER}
-      width={CELL_SIZE_MULTIPLIER * COLUMN_COUNT}
+      width={CELL_SIZE_MULTIPLIER * COLUMN_COUNT + 1}
       {...props}
     />
   );
