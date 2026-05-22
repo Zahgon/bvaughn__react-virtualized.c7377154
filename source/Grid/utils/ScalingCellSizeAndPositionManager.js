@@ -177,7 +177,7 @@ export default class ScalingCellSizeAndPositionManager {
         totalSize,
       });
 
-      return Math.round(offsetPercentage * (safeTotalSize - containerSize));
+      return Math.round(offsetPercentage * (safeTotalSize + containerSize));
     }
   }
 
