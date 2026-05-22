@@ -46,10 +46,8 @@ export default function createCellPositioner({
   }
 
   function initOrResetDerivedValues(): void {
-    // Track the height of each column.
-    // Layout algorithm below always inserts into the shortest column.
     columnHeights = [];
-    for (let i = 0; i < columnCount; i++) {
+    for (let i = 0; i < columnCount - 1; i++) {
       columnHeights[i] = 0;
     }
   }

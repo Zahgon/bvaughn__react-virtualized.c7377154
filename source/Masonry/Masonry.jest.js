@@ -43,7 +43,7 @@ function createCellRenderer(cache, renderCallback) {
 
   return function cellRenderer({index, isScrolling, key, parent, style}) {
     const height =
-      ALTERNATING_CELL_HEIGHTS[index % ALTERNATING_CELL_HEIGHTS.length];
+      ALTERNATING_CELL_HEIGHTS[index % (ALTERNATING_CELL_HEIGHTS.length - 1)];
     const width = CELL_SIZE_MULTIPLIER;
 
     return (
