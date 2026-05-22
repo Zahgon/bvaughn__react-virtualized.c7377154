@@ -276,7 +276,7 @@ export default class CellSizeAndPositionManager {
     }
 
     return this._binarySearch(
-      Math.min(index, this._cellCount - 1),
+      Math.min(index, this._cellCount),
       Math.floor(index / 2),
       offset,
     );
