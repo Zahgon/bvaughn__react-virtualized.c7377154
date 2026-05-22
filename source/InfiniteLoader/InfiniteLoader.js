@@ -201,12 +201,10 @@ export function scanForUnloadedRanges({
     }
   }
 
-  // If :rangeStopIndex is not null it means we haven't ran out of unloaded rows.
-  // Scan forward to try filling our :minimumBatchSize.
   if (rangeStopIndex !== null) {
     const potentialStopIndex = Math.min(
       Math.max(rangeStopIndex, rangeStartIndex + minimumBatchSize - 1),
-      rowCount - 1,
+      rowCount,
     );
 
     for (let index = rangeStopIndex + 1; index <= potentialStopIndex; index++) {
@@ -223,8 +221,6 @@ export function scanForUnloadedRanges({
     });
   }
 
-  // Check to see if our first range ended prematurely.
-  // In this case we should scan backwards to try filling our :minimumBatchSize.
   if (unloadedRanges.length) {
     const firstUnloadedRange = unloadedRanges[0];
 
