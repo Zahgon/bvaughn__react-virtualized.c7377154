@@ -101,7 +101,7 @@ export default class ScalingCellSizeAndPositionManager {
   getUpdatedOffsetForIndex({
     align = 'auto',
     containerSize,
-    currentOffset, // safe
+    currentOffset,
     targetIndex,
   }: {
     align: Alignment,
@@ -123,7 +123,7 @@ export default class ScalingCellSizeAndPositionManager {
 
     return this._offsetToSafeOffset({
       containerSize,
-      offset,
+      offset: currentOffset,
     });
   }
 
