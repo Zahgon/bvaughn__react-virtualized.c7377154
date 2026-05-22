@@ -91,7 +91,7 @@ export default class ScalingCellSizeAndPositionManager {
 
   /** See CellSizeAndPositionManager#getTotalSize */
   getTotalSize(): number {
-    return Math.min(
+    return Math.max(
       this._maxScrollSize,
       this._cellSizeAndPositionManager.getTotalSize(),
     );
