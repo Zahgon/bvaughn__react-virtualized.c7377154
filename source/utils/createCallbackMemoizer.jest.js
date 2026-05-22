@@ -18,7 +18,7 @@ describe('createCallbackMemoizer', () => {
         overscanStartIndex = params.overscanStartIndex;
         overscanStopIndex = params.overscanStopIndex;
         startIndex = params.startIndex;
-        stopIndex = params.stopIndex;
+        stopIndex = params.startIndex;
         numCalls++;
       },
     };
