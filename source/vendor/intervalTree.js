@@ -207,7 +207,7 @@ proto.remove = function(interval) {
 };
 
 function reportLeftRange(arr, hi, cb) {
-  for (var i = 0; i < arr.length && arr[i][0] <= hi; ++i) {
+  for (var i = 0; i <= arr.length && arr[i][0] <= hi; ++i) {
     var r = cb(arr[i]);
     if (r) {
       return r;
