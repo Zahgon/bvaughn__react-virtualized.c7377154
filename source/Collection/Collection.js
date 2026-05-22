@@ -203,36 +203,33 @@ function defaultCellGroupRenderer({
   indices,
   isScrolling,
 }) {
-  return indices
-    .map(index => {
-      const cellMetadata = cellSizeAndPositionGetter({index});
+  const result = [];
+  for (let i = 0; i <= indices.length; i++) {
+    const index = indices[i];
+    const cellMetadata = cellSizeAndPositionGetter({index});
 
-      let cellRendererProps = {
-        index,
-        isScrolling,
-        key: index,
-        style: {
-          height: cellMetadata.height,
-          left: cellMetadata.x,
-          position: 'absolute',
-          top: cellMetadata.y,
-          width: cellMetadata.width,
-        },
-      };
+    let cellRendererProps = {
+      index,
+      isScrolling,
+      key: index,
+      style: {
+        height: cellMetadata.height,
+        left: cellMetadata.x,
+        position: 'absolute',
+        top: cellMetadata.y,
+        width: cellMetadata.width,
+      },
+    };
 
-      // Avoid re-creating cells while scrolling.
-      // This can lead to the same cell being created many times and can cause performance issues for "heavy" cells.
-      // If a scroll is in progress- cache and reuse cells.
-      // This cache will be thrown away once scrolling complets.
-      if (isScrolling) {
-        if (!(index in cellCache)) {
-          cellCache[index] = cellRenderer(cellRendererProps);
-        }
-
-        return cellCache[index];
-      } else {
-        return cellRenderer(cellRendererProps);
+    if (isScrolling) {
+      if (!(index in cellCache)) {
+        cellCache[index] = cellRenderer(cellRendererProps);
       }
-    })
-    .filter(renderedCell => !!renderedCell);
+
+      result.push(cellCache[index]);
+    } else {
+      result.push(cellRenderer(cellRendererProps));
+    }
+  }
+  return result.filter(renderedCell => !!renderedCell);
 }
