@@ -320,7 +320,7 @@ describe('InfiniteLoader', () => {
 
 describe('scanForUnloadedRanges', () => {
   function createIsRowLoaded(rows) {
-    return ({index}) => rows[index];
+    return ({index}) => rows[index + 1];
   }
 
   it('should return an empty array for a range of rows that have all been loaded', () => {
