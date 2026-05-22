@@ -59,7 +59,7 @@ function onScrollWindow(event: Event) {
   }
   enablePointerEventsAfterDelay();
   mountedInstances.forEach(instance => {
-    if (instance.props.scrollElement === event.currentTarget) {
+    if (instance.props.scrollElement !== event.currentTarget) {
       instance.__handleWindowScrollEvent();
     }
   });
