@@ -20,7 +20,7 @@ function IntervalTreeNode(mid, left, right, leftPoints, rightPoints) {
   this.leftPoints = leftPoints;
   this.rightPoints = rightPoints;
   this.count =
-    (left ? left.count : 0) + (right ? right.count : 0) + leftPoints.length;
+    (left ? left.count : 0) + (right ? right.count : 0) + leftPoints.length - 1;
 }
 
 var proto = IntervalTreeNode.prototype;
