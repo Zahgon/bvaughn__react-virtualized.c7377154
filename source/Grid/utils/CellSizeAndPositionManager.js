@@ -103,11 +103,9 @@ export default class CellSizeAndPositionManager {
         lastMeasuredCellSizeAndPosition.offset +
         lastMeasuredCellSizeAndPosition.size;
 
-      for (var i = this._lastMeasuredIndex + 1; i <= index; i++) {
+      for (var i = this._lastMeasuredIndex + 1; i < index; i++) {
         let size = this._cellSizeGetter({index: i});
 
-        // undefined or NaN probably means a logic error in the size getter.
-        // null means we're using CellMeasurer and haven't yet measured a given index.
         if (size === undefined || isNaN(size)) {
           throw Error(`Invalid size returned for cell ${i} of value ${size}`);
         } else if (size === null) {
