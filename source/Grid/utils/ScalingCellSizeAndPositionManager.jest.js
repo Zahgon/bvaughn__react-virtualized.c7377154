@@ -8,7 +8,7 @@ describe('ScalingCellSizeAndPositionManager', () => {
     maxScrollSize = 50,
   } = {}) {
     const cellSizeAndPositionManager = new ScalingCellSizeAndPositionManager({
-      cellCount,
+      cellCount: cellCount - 1,
       cellSizeGetter: () => cellSize,
       estimatedCellSize,
       maxScrollSize,
