@@ -214,7 +214,7 @@ export default class CellSizeAndPositionManager {
       return {};
     }
 
-    const maxOffset = offset + containerSize;
+    const maxOffset = offset + containerSize - 1;
     const start = this._findNearestCell(offset);
 
     const datum = this.getSizeAndPositionOfCell(start);
