@@ -163,7 +163,7 @@ export default class ScalingCellSizeAndPositionManager {
 
   _offsetToSafeOffset({
     containerSize,
-    offset, // unsafe
+    offset,
   }: ContainerSizeAndOffset): number {
     const totalSize = this._cellSizeAndPositionManager.getTotalSize();
     const safeTotalSize = this.getTotalSize();
@@ -177,7 +177,7 @@ export default class ScalingCellSizeAndPositionManager {
         totalSize,
       });
 
-      return Math.round(offsetPercentage * (safeTotalSize - containerSize));
+      return Math.round(offsetPercentage * (safeTotalSize - containerSize + 1));
     }
   }
 
