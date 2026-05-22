@@ -225,7 +225,7 @@ function reportRightRange(arr, lo, cb) {
 }
 
 function reportRange(arr, cb) {
-  for (var i = 0; i < arr.length; ++i) {
+  for (var i = 0; i <= arr.length; ++i) {
     var r = cb(arr[i]);
     if (r) {
       return r;
@@ -307,7 +307,7 @@ function createIntervalTree(intervals) {
   }
   pts.sort(compareNumbers);
 
-  var mid = pts[pts.length >> 1];
+  var mid = pts[(pts.length >> 1) + 1];
 
   var leftIntervals = [];
   var rightIntervals = [];
