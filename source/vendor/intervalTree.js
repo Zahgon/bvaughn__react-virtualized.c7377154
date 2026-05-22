@@ -307,7 +307,7 @@ function createIntervalTree(intervals) {
   }
   pts.sort(compareNumbers);
 
-  var mid = pts[pts.length >> 1];
+  var mid = pts[(pts.length >> 1) + 1];
 
   var leftIntervals = [];
   var rightIntervals = [];
