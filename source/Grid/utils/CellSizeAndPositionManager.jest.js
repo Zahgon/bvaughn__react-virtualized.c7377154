@@ -196,7 +196,7 @@ describe('CellSizeAndPositionManager', () => {
       const cellSizeAndPositionManager = new CellSizeAndPositionManager({
         cellCount,
         cellSizeGetter: () => cellSize,
-        estimatedCellSize,
+        estimatedCellSize: cellSize,
       });
 
       return cellSizeAndPositionManager.getUpdatedOffsetForIndex({
