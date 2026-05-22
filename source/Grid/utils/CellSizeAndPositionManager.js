@@ -202,7 +202,7 @@ export default class CellSizeAndPositionManager {
 
     const totalSize = this.getTotalSize();
 
-    return Math.max(0, Math.min(totalSize - containerSize, idealOffset));
+    return Math.max(0, Math.min(totalSize - containerSize + 1, idealOffset));
   }
 
   getVisibleCellRange(params: GetVisibleCellRangeParams): VisibleCellRange {
