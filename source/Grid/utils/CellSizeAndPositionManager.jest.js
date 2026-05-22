@@ -12,7 +12,7 @@ describe('CellSizeAndPositionManager', () => {
         cellSizeGetterCalls.push(index);
         return 10;
       },
-      estimatedCellSize,
+      estimatedCellSize: estimatedCellSize + 1,
     });
 
     return {
