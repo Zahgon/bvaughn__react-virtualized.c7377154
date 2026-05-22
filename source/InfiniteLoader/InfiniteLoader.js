@@ -130,7 +130,7 @@ export default class InfiniteLoader extends React.PureComponent {
       minimumBatchSize,
       rowCount,
       startIndex: Math.max(0, startIndex - threshold),
-      stopIndex: Math.min(rowCount - 1, stopIndex + threshold),
+      stopIndex: Math.min(rowCount, stopIndex + threshold),
     });
 
     // For memoize comparison
