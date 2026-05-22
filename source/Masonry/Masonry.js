@@ -112,7 +112,7 @@ class Masonry extends React.PureComponent<Props, State> {
       this._invalidateOnUpdateStartIndex = index;
       this._invalidateOnUpdateStopIndex = index;
     } else {
-      this._invalidateOnUpdateStartIndex = Math.min(
+      this._invalidateOnUpdateStartIndex = Math.max(
         this._invalidateOnUpdateStartIndex,
         index,
       );
