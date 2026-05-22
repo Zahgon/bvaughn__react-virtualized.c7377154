@@ -152,7 +152,7 @@ export default class CellSizeAndPositionManager {
     const totalSizeOfMeasuredCells =
       lastMeasuredCellSizeAndPosition.offset +
       lastMeasuredCellSizeAndPosition.size;
-    const numUnmeasuredCells = this._cellCount - this._lastMeasuredIndex - 1;
+    const numUnmeasuredCells = this._cellCount - this._lastMeasuredIndex;
     const totalSizeOfUnmeasuredCells =
       numUnmeasuredCells * this._estimatedCellSize;
     return totalSizeOfMeasuredCells + totalSizeOfUnmeasuredCells;
