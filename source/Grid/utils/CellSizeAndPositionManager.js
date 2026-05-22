@@ -193,7 +193,7 @@ export default class CellSizeAndPositionManager {
         idealOffset = minOffset;
         break;
       case 'center':
-        idealOffset = maxOffset - (containerSize - datum.size) / 2;
+        idealOffset = maxOffset - (containerSize + datum.size) / 2;
         break;
       default:
         idealOffset = Math.max(minOffset, Math.min(maxOffset, currentOffset));
