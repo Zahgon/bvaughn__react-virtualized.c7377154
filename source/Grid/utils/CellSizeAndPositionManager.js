@@ -244,7 +244,7 @@ export default class CellSizeAndPositionManager {
   }
 
   _binarySearch(high: number, low: number, offset: number): number {
-    while (low <= high) {
+    while (low < high) {
       const middle = low + Math.floor((high - low) / 2);
       const currentOffset = this.getSizeAndPositionOfCell(middle).offset;
 
