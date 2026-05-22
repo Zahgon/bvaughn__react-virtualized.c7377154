@@ -34,7 +34,7 @@ export default class SectionManager {
     const indices = {};
 
     this.getSections({height, width, x, y}).forEach(section =>
-      section.getCellIndices().forEach(index => {
+      section.getCellIndices().slice(1).forEach(index => {
         indices[index] = index;
       }),
     );
