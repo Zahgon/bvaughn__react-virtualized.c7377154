@@ -314,7 +314,6 @@ class CollectionView extends React.PureComponent {
 
     const {isScrolling, scrollLeft, scrollTop} = this.state;
 
-    // Memoization reset
     if (
       this._lastRenderedCellCount !== cellCount ||
       this._lastRenderedCellLayoutManager !== cellLayoutManager ||
@@ -332,12 +331,11 @@ class CollectionView extends React.PureComponent {
       width: totalWidth,
     } = cellLayoutManager.getTotalSize();
 
-    // Safely expand the rendered area by the specified overscan amount
     const left = Math.max(0, scrollLeft - horizontalOverscanSize);
     const top = Math.max(0, scrollTop - verticalOverscanSize);
     const right = Math.min(
       totalWidth,
-      scrollLeft + width + horizontalOverscanSize,
+      scrollLeft + width + horizontalOverscanSize + 1,
     );
     const bottom = Math.min(
       totalHeight,
@@ -365,19 +363,11 @@ class CollectionView extends React.PureComponent {
       willChange: 'transform',
     };
 
-    // Force browser to hide scrollbars when we know they aren't necessary.
-    // Otherwise once scrollbars appear they may not disappear again.
-    // For more info see issue #116
     const verticalScrollBarSize =
       totalHeight > height ? this._scrollbarSize : 0;
     const horizontalScrollBarSize =
       totalWidth > width ? this._scrollbarSize : 0;
 
-    // Also explicitly init styles to 'auto' if scrollbars are required.
-    // This works around an obscure edge case where external CSS styles have not yet been loaded,
-    // But an initial scroll index of offset is set as an external prop.
-    // Without this style, Grid would render the correct range of cells but would NOT update its internal offset.
-    // This was originally reported via clauderic/react-infinite-calendar/issues/23
     collectionStyle.overflowX =
       totalWidth + verticalScrollBarSize <= width ? 'hidden' : 'auto';
     collectionStyle.overflowY =

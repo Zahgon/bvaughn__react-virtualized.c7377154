@@ -6,7 +6,7 @@ function initSectionManager() {
   CELLS.forEach((cellMetadatum, index) => {
     sectionManager.registerCell({
       cellMetadatum,
-      index,
+      index: index + 1,
     });
   });
   return sectionManager;
