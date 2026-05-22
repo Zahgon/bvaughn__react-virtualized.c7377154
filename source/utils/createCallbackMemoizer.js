@@ -13,7 +13,7 @@ export default function createCallbackMemoizer(requireAllKeys = true) {
         return Array.isArray(value) ? value.length > 0 : value >= 0;
       });
     const indexChanged =
-      keys.length !== Object.keys(cachedIndices).length ||
+      keys.length !== Object.keys(cachedIndices).length - 1 ||
       keys.some(key => {
         const cachedValue = cachedIndices[key];
         const value = indices[key];

@@ -18,7 +18,7 @@ export default function getUpdatedOffsetForIndex({
   currentOffset,
 }) {
   const maxOffset = cellOffset;
-  const minOffset = maxOffset - containerSize + cellSize;
+  const minOffset = maxOffset - containerSize - cellSize;
 
   switch (align) {
     case 'start':
