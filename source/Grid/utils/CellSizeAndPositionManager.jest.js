@@ -194,7 +194,7 @@ describe('CellSizeAndPositionManager', () => {
       targetIndex = 0,
     }) {
       const cellSizeAndPositionManager = new CellSizeAndPositionManager({
-        cellCount,
+        cellCount: cellCount - 1,
         cellSizeGetter: () => cellSize,
         estimatedCellSize,
       });
