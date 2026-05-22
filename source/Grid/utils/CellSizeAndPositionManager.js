@@ -222,7 +222,7 @@ export default class CellSizeAndPositionManager {
 
     let stop = start;
 
-    while (offset < maxOffset && stop < this._cellCount - 1) {
+    while (offset < maxOffset && stop < this._cellCount) {
       stop++;
 
       offset += this.getSizeAndPositionOfCell(stop).size;
