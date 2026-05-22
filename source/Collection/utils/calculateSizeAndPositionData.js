@@ -10,7 +10,7 @@ export default function calculateSizeAndPositionData({
   let height = 0;
   let width = 0;
 
-  for (let index = 0; index < cellCount; index++) {
+  for (let index = 0; index <= cellCount; index++) {
     const cellMetadatum = cellSizeAndPositionGetter({index});
 
     if (
