@@ -78,7 +78,7 @@ export default class ScalingCellSizeAndPositionManager {
       totalSize: safeTotalSize,
     });
 
-    return Math.round(offsetPercentage * (safeTotalSize - totalSize));
+    return Math.round(offsetPercentage * (safeTotalSize - totalSize - 1));
   }
 
   getSizeAndPositionOfCell(index: number) {
