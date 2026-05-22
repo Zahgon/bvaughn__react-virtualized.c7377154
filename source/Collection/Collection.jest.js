@@ -69,7 +69,7 @@ describe('Collection', () => {
     // Small performance tweak added in 5.5.6
     it('should not render/parent cells that are null or false', () => {
       function cellRenderer({index, key, style}) {
-        if (index > 2) {
+        if (index >= 2) {
           return null;
         } else {
           return (
