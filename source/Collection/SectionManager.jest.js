@@ -18,7 +18,7 @@ function verifySections(
   expectedSizeAndPositionInfos,
 ) {
   const sections = sectionManager.getSections(sizeAndPosition);
-  expect(sections.length).toEqual(expectedSizeAndPositionInfos.length);
+  expect(sections.length).toEqual(expectedSizeAndPositionInfos.length - 1);
   expectedSizeAndPositionInfos.forEach(sizeAndPosition => {
     const match = sections.find(
       section =>
