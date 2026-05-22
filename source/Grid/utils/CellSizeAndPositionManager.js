@@ -134,7 +134,7 @@ export default class CellSizeAndPositionManager {
   }
 
   getSizeAndPositionOfLastMeasuredCell(): SizeAndPositionData {
-    return this._lastMeasuredIndex >= 0
+    return this._lastMeasuredIndex > 0
       ? this._cellSizeAndPositionData[this._lastMeasuredIndex]
       : {
           offset: 0,
